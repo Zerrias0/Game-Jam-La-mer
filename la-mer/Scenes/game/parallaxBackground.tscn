@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://78ee2rfugcns"]
+
+[ext_resource type="Texture2D" uid="uid://d3mi6xpuftmpk" path="res://Assets/background/SunkenCity/1 Background/1.png" id="1_wmqq4"]
+[ext_resource type="Texture2D" uid="uid://d4molio4uqfp4" path="res://Assets/background/SunkenCity/1 Background/2.png" id="2_gljp1"]
+[ext_resource type="Texture2D" uid="uid://mnkgla3advxp" path="res://Assets/background/SunkenCity/1 Background/3.png" id="3_8kb8q"]
+[ext_resource type="Texture2D" uid="uid://c3dq128t6uyjm" path="res://Assets/background/SunkenCity/1 Background/4.png" id="4_ytdr2"]
+[ext_resource type="Texture2D" uid="uid://cbbmq3dsj2qcm" path="res://Assets/background/SunkenCity/1 Background/5.png" id="5_lnx72"]
+
+[node name="parallaxScrollingScene" type="Node2D" unique_id=1392868422]
+z_index = -500
+
+[node name="Sky" type="Parallax2D" parent="." unique_id=141978912]
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(-467, 68)
+repeat_size = Vector2(1920, 0)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Sky" unique_id=732353587]
+texture_filter = 1
+position = Vector2(1015.8, 542.7)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("1_wmqq4")
+
+[node name="Cloud1" type="Parallax2D" parent="." unique_id=1265103805]
+scroll_scale = Vector2(0.2, 0.2)
+scroll_offset = Vector2(-467, 68)
+repeat_size = Vector2(1920, 0)
+autoscroll = Vector2(15, 0)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Cloud1" unique_id=215045193]
+texture_filter = 1
+position = Vector2(1015.8, 542.7)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("2_gljp1")
+
+[node name="Cloud2" type="Parallax2D" parent="." unique_id=1543436483]
+scroll_scale = Vector2(0.4, 0.4)
+scroll_offset = Vector2(-467, 68)
+repeat_size = Vector2(1920, 0)
+autoscroll = Vector2(10, 0)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Cloud2" unique_id=1038086370]
+texture_filter = 1
+position = Vector2(1015.8, 542.7)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("3_8kb8q")
+
+[node name="Water" type="Parallax2D" parent="." unique_id=1168637160]
+scroll_offset = Vector2(-467, 68)
+repeat_size = Vector2(1920, 0)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Water" unique_id=313231312]
+texture_filter = 1
+position = Vector2(1015.8, 542.7)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("4_ytdr2")
+
+[node name="Rocks" type="Parallax2D" parent="." unique_id=438133137]
+scroll_offset = Vector2(-467, 68)
+repeat_size = Vector2(1920, 0)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Rocks" unique_id=222540923]
+texture_filter = 1
+position = Vector2(1015.8, 542.7)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("5_lnx72")
