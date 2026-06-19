@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dy7ckdnxjf4u8"]
+
+[ext_resource type="Texture2D" uid="uid://cxx08opp6arwm" path="res://icon.svg" id="1_5pknu"]
+[ext_resource type="Script" uid="uid://drp3rn5fhxjr5" path="res://Scripts/Menu/PlayButton.gd" id="2_b7htb"]
+
+[node name="Control" type="Control" unique_id=1343895531]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="." unique_id=79878203]
+layout_mode = 0
+offset_left = 523.0
+offset_top = 265.0
+offset_right = 659.0
+offset_bottom = 401.0
+icon = ExtResource("1_5pknu")
+script = ExtResource("2_b7htb")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
