@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://c6yjucglqtpv5" path="res://Assets/player/Animation sprites/crab_walk2.png" id="5_52ee3"]
 [ext_resource type="Texture2D" uid="uid://ck3rceqt6evsl" path="res://Assets/player/Animation sprites/crab_idle.png" id="5_bhhdu"]
 [ext_resource type="Texture2D" uid="uid://cylsjtikxu76o" path="res://Assets/player/bubble-removebg-preview.png" id="8_megsn"]
+[ext_resource type="Script" uid="uid://bkk8e6makmbyv" path="res://Scenes/weapon.gd" id="9_ksbbd"]
+[ext_resource type="PackedScene" uid="uid://18kq4wxxvqw" path="res://Scenes/attack.tscn" id="10_yoq75"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kyqiw"]
 size = Vector2(127, 70)
@@ -30,14 +32,6 @@ damping_max = 15.000001
 scale_min = 0.02
 scale_max = 0.099999994
 turbulence_influence_min = 0.0
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bhhdu"]
-atlas = ExtResource("3_5ixxa")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_megsn"]
-atlas = ExtResource("3_5ixxa")
-region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yoq75"]
 atlas = ExtResource("3_5ixxa")
@@ -138,25 +132,19 @@ region = Rect2(224, 0, 32, 32)
 [sub_resource type="SpriteFrames" id="SpriteFrames_8flut"]
 animations = [{
 "frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bhhdu")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_megsn")
-}, {
-"duration": 1.0,
+"duration": 1.2,
 "texture": SubResource("AtlasTexture_yoq75")
 }, {
-"duration": 1.0,
+"duration": 1.2,
 "texture": SubResource("AtlasTexture_ksbbd")
 }, {
-"duration": 1.0,
+"duration": 1.2,
 "texture": SubResource("AtlasTexture_glx4g")
 }, {
-"duration": 1.0,
+"duration": 1.2,
 "texture": SubResource("AtlasTexture_miouo")
 }],
-"loop": true,
+"loop": false,
 "name": &"attack",
 "speed": 5.0
 }, {
@@ -283,11 +271,22 @@ trail_section_subdivisions = 5
 process_material = SubResource("ParticleProcessMaterial_megsn")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D/Graphical" unique_id=1013565781]
-position = Vector2(0, -2)
+position = Vector2(-1, -2)
 scale = Vector2(4, 3.875)
 sprite_frames = SubResource("SpriteFrames_8flut")
-animation = &"fall"
+animation = &"attack"
+frame = 3
+frame_progress = 1.0
 speed_scale = 2.0
+
+[node name="weapon" type="Node2D" parent="CharacterBody2D" unique_id=155467464 node_paths=PackedStringArray("controller")]
+position = Vector2(0, -4)
+scale = Vector2(2, 2)
+script = ExtResource("9_ksbbd")
+controller = NodePath("..")
+weaponOffset = 35
+
+[node name="Attack" parent="CharacterBody2D/weapon" unique_id=1731211493 instance=ExtResource("10_yoq75")]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1442806634]
 position = Vector2(0, 157)
@@ -316,5 +315,9 @@ position = Vector2(59.1, -59.2)
 scale = Vector2(0.8316405, 1.178125)
 texture = ExtResource("1_rpqav")
 
+[connection signal="attack" from="CharacterBody2D" to="CharacterBody2D/Graphical" method="_on_character_body_2d_attack"]
+[connection signal="attack" from="CharacterBody2D" to="CharacterBody2D/weapon" method="_on_character_body_2d_attack"]
 [connection signal="enter_water" from="CharacterBody2D" to="CharacterBody2D/Graphical" method="_on_character_body_2d_enter_water"]
 [connection signal="exit_water" from="CharacterBody2D" to="CharacterBody2D/Graphical" method="_on_character_body_2d_exit_water"]
+[connection signal="animation_finished" from="CharacterBody2D/Graphical/AnimatedSprite2D" to="CharacterBody2D/Graphical" method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="finished_attack" from="CharacterBody2D/weapon/Attack" to="CharacterBody2D" method="_on_attack_finished_attack"]
