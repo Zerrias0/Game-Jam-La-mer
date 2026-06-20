@@ -2,6 +2,7 @@ extends CharacterBody2D
 class_name Player
 signal enter_water
 signal exit_water
+signal attack
 
 @export var water_zone : Area2D
 # LAND
@@ -12,6 +13,7 @@ signal exit_water
 @export var water_jump_vel = -600.0
 @export var water_gravity = 400.0
 var in_water : bool = false
+var is_attacking : bool = false
 
 func handle_jump():
 	if Input.is_action_just_pressed("up") and is_on_floor():
@@ -46,17 +48,26 @@ func handle_movement(delta: float):
 		else:
 			velocity.x = move_toward(velocity.x, 0, land_speed)
 
+func handle_attack(delta: float):
+	if Input.is_action_just_pressed("attack") && !is_attacking:
+		is_attacking = true     
+		emit_signal("attack")
+
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		if in_water:
-			print("water gravity")
 			velocity.y += water_gravity * delta
 		else:
 			velocity += get_gravity() * delta
 
-	print(in_water)
+	handle_attack(delta)
 	handle_jump()
 	handle_movement(delta)
 	water_transition()
 	move_and_slide()
+
+
+func _on_attack_finished_attack() -> void:
+	is_attacking = false
+	pass # Replace with function body.
