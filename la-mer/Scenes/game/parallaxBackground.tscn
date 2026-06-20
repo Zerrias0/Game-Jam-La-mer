@@ -59,6 +59,7 @@ scale = Vector2(3.5, 3.5)
 texture = ExtResource("4_ytdr2")
 
 [node name="Rocks" type="Parallax2D" parent="." unique_id=438133137]
+visible = false
 scroll_offset = Vector2(-467, 68)
 repeat_size = Vector2(1920, 0)
 repeat_times = 2
