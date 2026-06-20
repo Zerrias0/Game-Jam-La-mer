@@ -5,14 +5,12 @@ signal exit_water
 signal attack
 signal dead
 
-@export var water_zone : Area2D
-# LAND
 @export var land_speed = 300.0
-@export var land_jump_vel = -400.0
+@export var land_jump_vel = -600.0
 # WATER
 @export var water_speed = 200.0
-@export var water_jump_vel = -600.0
-@export var water_gravity = 400.0
+@export var water_jump_vel = -1000.0
+@export var water_gravity = 300.0
 var in_water : bool = false
 
 const MAX_HEALTH = 100
@@ -33,17 +31,6 @@ func handle_jump():
 		else:
 			velocity.y = land_jump_vel
 
-func water_transition():
-	if (in_water):
-		if (!water_zone.overlaps_body($".")):
-			in_water = false
-			emit_signal("exit_water")
-	else:
-		if (water_zone.overlaps_body($".")):
-			in_water = true
-			velocity.y *= 0.05
-			emit_signal("enter_water")
-
 # Handle movement according to land or water state
 func handle_movement(delta: float):
 	# Get the input direction and handle the movement/deceleration.
@@ -58,6 +45,15 @@ func handle_movement(delta: float):
 			velocity.x = move_toward(velocity.x, 0, water_speed)
 		else:
 			velocity.x = move_toward(velocity.x, 0, land_speed)
+
+func set_in_water(value: bool):
+	if in_water == value:
+		return
+	in_water = value
+	if in_water:
+		emit_signal("enter_water")
+	else:
+		emit_signal("exit_water")
 
 func handle_attack(delta: float):
 	if Input.is_action_just_pressed("attack") && !is_attacking:
