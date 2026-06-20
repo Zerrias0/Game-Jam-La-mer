@@ -1,0 +1,43 @@
+extends Node2D
+
+@export var controller : Player
+@export var animated_sprite : AnimatedSprite2D
+
+func _process(_delta):
+	if controller.get_real_velocity().x > 0:
+		animated_sprite.flip_h = true
+	elif controller.get_real_velocity().x < 0 :
+		animated_sprite.flip_h = false
+
+	# if controller.death:
+	# 	animated_sprite.play("Dead")
+	# 	return
+
+
+	if !controller.is_on_floor() :
+		if controller.velocity.y < 0 :
+			animated_sprite.play("jump")
+		elif animated_sprite.get_animation() != "fall" :
+			animated_sprite.play("fall")
+
+	else :
+		#if controller.rolling and not controller.direction:
+			#animated_sprite.play("Roll")
+			#return
+		if abs(controller.velocity.x) > 0 :
+			animated_sprite.play("run")
+		else :
+			animated_sprite.play("idle")
+
+
+# When player enters water slow down animation
+func _on_character_body_2d_enter_water() -> void:
+	$AnimatedSprite2D.speed_scale = 1.0
+	$GPUParticles2D.emitting = true
+	pass # Replace with function body.
+
+
+func _on_character_body_2d_exit_water() -> void:
+	$AnimatedSprite2D.speed_scale = 2.0
+	$GPUParticles2D.emitting = false
+	pass # Replace with function body.
