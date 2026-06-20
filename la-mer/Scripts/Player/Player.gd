@@ -69,7 +69,7 @@ func _process(delta: float) -> void:
 		return
 	handle_attack(delta)
 	set_health_bar()
-	water_transition()
+	set_in_water(false)
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.

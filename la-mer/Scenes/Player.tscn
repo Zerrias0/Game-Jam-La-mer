@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://barj6jewajx2"]
 
 [ext_resource type="Script" uid="uid://cjblfjlowg1of" path="res://Scripts/Player/Player.gd" id="1_kyqiw"]
-[ext_resource type="Texture2D" uid="uid://cxx08opp6arwm" path="res://icon.svg" id="1_rpqav"]
 [ext_resource type="Texture2D" uid="uid://5hbxlshq70ht" path="res://Assets/player/Animation sprites/crab_attack.png" id="3_5ixxa"]
 [ext_resource type="Script" uid="uid://dy0wbvufe60q" path="res://Scenes/player_animator.gd" id="3_bhhdu"]
 [ext_resource type="Texture2D" uid="uid://bo3vw2orhrujg" path="res://Assets/player/Animation sprites/crab_death.png" id="4_52ee3"]
@@ -263,18 +262,11 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_gntrk"]
-size = Vector2(1794, 126)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_dewec"]
-size = Vector2(107, 146.15004)
-
 [node name="Player" type="Node2D" unique_id=334448720]
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=451321668 node_paths=PackedStringArray("water_zone")]
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=451321668]
 position = Vector2(250, -6)
 script = ExtResource("1_kyqiw")
-water_zone = NodePath("../WaterZone")
 water_jump_vel = -400.0
 
 [node name="CollisionBox" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1905127370]
@@ -328,33 +320,6 @@ offset_right = 55.0
 offset_bottom = -35.0
 step = 1.0
 show_percentage = false
-
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1442806634]
-position = Vector2(0, 157)
-
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=964741657]
-position = Vector2(362, 1)
-scale = Vector2(13.968749, 1)
-texture = ExtResource("1_rpqav")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1369534898]
-position = Vector2(363, 2)
-shape = SubResource("RectangleShape2D_gntrk")
-
-[node name="WaterZone" type="Area2D" parent="." unique_id=751022272]
-position = Vector2(103.99999, 5.9999995)
-scale = Vector2(10, 10)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WaterZone" unique_id=821987020]
-position = Vector2(58.999985, -60.324997)
-scale = Vector2(0.99999976, 0.99999976)
-shape = SubResource("RectangleShape2D_dewec")
-
-[node name="Sprite2D" type="Sprite2D" parent="WaterZone" unique_id=80649026]
-z_index = -2
-position = Vector2(59.199997, -59.2)
-scale = Vector2(0.8316405, 1.178125)
-texture = ExtResource("1_rpqav")
 
 [connection signal="attack" from="CharacterBody2D" to="CharacterBody2D/Graphical" method="_on_character_body_2d_attack"]
 [connection signal="attack" from="CharacterBody2D" to="CharacterBody2D/weapon" method="_on_character_body_2d_attack"]
