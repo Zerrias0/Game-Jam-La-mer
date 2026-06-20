@@ -49,7 +49,7 @@ position = Vector2(2577, 526)
 scale = Vector2(0.8, 0.8)
 
 [node name="WaterArea" parent="." unique_id=283228110 instance=ExtResource("2_jd0ql")]
-modulate = Color(1, 1, 1, 0.7058824)
+modulate = Color(1, 1, 1, 0.8352941)
 top_level = true
 z_index = 10
 
