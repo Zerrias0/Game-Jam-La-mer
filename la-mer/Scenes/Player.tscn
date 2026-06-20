@@ -16,20 +16,16 @@
 size = Vector2(127, 70)
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_megsn"]
-lifetime_randomness = 0.1
+lifetime_randomness = 0.2
 particle_flag_disable_z = true
 emission_shape = 1
 emission_sphere_radius = 10.0
-angle_min = 1.0728835e-05
-angle_max = 360.00003
-inherit_velocity_ratio = -0.5
+inherit_velocity_ratio = -0.3
 direction = Vector3(-1, 0, 0)
 spread = 20.0
 gravity = Vector3(0, -100, 0)
-linear_accel_min = -2.2351742e-06
-linear_accel_max = 49.999996
 damping_max = 15.000001
-scale_min = 0.02
+scale_min = 0.01
 scale_max = 0.099999994
 turbulence_influence_min = 0.0
 
@@ -48,6 +44,22 @@ region = Rect2(128, 0, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_miouo"]
 atlas = ExtResource("3_5ixxa")
 region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u7x0b"]
+atlas = ExtResource("4_52ee3")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kih0c"]
+atlas = ExtResource("4_52ee3")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c43xd"]
+atlas = ExtResource("4_52ee3")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hkrn1"]
+atlas = ExtResource("4_52ee3")
+region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_utwlt"]
 atlas = ExtResource("4_52ee3")
@@ -150,6 +162,23 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_u7x0b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kih0c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c43xd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hkrn1")
+}],
+"loop": false,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_utwlt")
 }],
 "loop": false,
@@ -243,6 +272,7 @@ size = Vector2(107, 146.15004)
 [node name="Player" type="Node2D" unique_id=334448720]
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=451321668 node_paths=PackedStringArray("water_zone")]
+position = Vector2(250, -6)
 script = ExtResource("1_kyqiw")
 water_zone = NodePath("../WaterZone")
 water_jump_vel = -400.0
@@ -262,11 +292,15 @@ animated_sprite = NodePath("AnimatedSprite2D")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CharacterBody2D/Graphical" unique_id=221776083]
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="CharacterBody2D/Graphical" unique_id=936218037]
-position = Vector2(4, 0)
+position = Vector2(6, 0)
 emitting = false
 amount = 20
 texture = ExtResource("8_megsn")
+explosiveness = 0.5
+collision_base_size = 2.0
+visibility_rect = Rect2(-80, -50, 150, 100)
 trail_enabled = true
+trail_lifetime = 0.2
 trail_section_subdivisions = 5
 process_material = SubResource("ParticleProcessMaterial_megsn")
 
@@ -274,9 +308,7 @@ process_material = SubResource("ParticleProcessMaterial_megsn")
 position = Vector2(-1, -2)
 scale = Vector2(4, 3.875)
 sprite_frames = SubResource("SpriteFrames_8flut")
-animation = &"attack"
-frame = 3
-frame_progress = 1.0
+animation = &"dead"
 speed_scale = 2.0
 
 [node name="weapon" type="Node2D" parent="CharacterBody2D" unique_id=155467464 node_paths=PackedStringArray("controller")]
@@ -287,6 +319,15 @@ controller = NodePath("..")
 weaponOffset = 35
 
 [node name="Attack" parent="CharacterBody2D/weapon" unique_id=1731211493 instance=ExtResource("10_yoq75")]
+
+[node name="HealthBar" type="ProgressBar" parent="CharacterBody2D" unique_id=1461692189]
+layout_direction = 2
+offset_left = -45.0
+offset_top = -50.0
+offset_right = 55.0
+offset_bottom = -35.0
+step = 1.0
+show_percentage = false
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1442806634]
 position = Vector2(0, 157)
@@ -311,12 +352,13 @@ shape = SubResource("RectangleShape2D_dewec")
 
 [node name="Sprite2D" type="Sprite2D" parent="WaterZone" unique_id=80649026]
 z_index = -2
-position = Vector2(59.1, -59.2)
+position = Vector2(59.199997, -59.2)
 scale = Vector2(0.8316405, 1.178125)
 texture = ExtResource("1_rpqav")
 
 [connection signal="attack" from="CharacterBody2D" to="CharacterBody2D/Graphical" method="_on_character_body_2d_attack"]
 [connection signal="attack" from="CharacterBody2D" to="CharacterBody2D/weapon" method="_on_character_body_2d_attack"]
+[connection signal="dead" from="CharacterBody2D" to="CharacterBody2D/Graphical" method="_on_character_body_2d_dead"]
 [connection signal="enter_water" from="CharacterBody2D" to="CharacterBody2D/Graphical" method="_on_character_body_2d_enter_water"]
 [connection signal="exit_water" from="CharacterBody2D" to="CharacterBody2D/Graphical" method="_on_character_body_2d_exit_water"]
 [connection signal="animation_finished" from="CharacterBody2D/Graphical/AnimatedSprite2D" to="CharacterBody2D/Graphical" method="_on_animated_sprite_2d_animation_finished"]

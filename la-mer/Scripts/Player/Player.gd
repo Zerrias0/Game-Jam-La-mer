@@ -3,6 +3,7 @@ class_name Player
 signal enter_water
 signal exit_water
 signal attack
+signal dead
 
 @export var water_zone : Area2D
 # LAND
@@ -13,7 +14,17 @@ signal attack
 @export var water_jump_vel = -600.0
 @export var water_gravity = 400.0
 var in_water : bool = false
+
+const MAX_HEALTH = 100
+var health = MAX_HEALTH
 var is_attacking : bool = false
+var is_dead : bool = false
+
+func set_health_bar():
+	$HealthBar.value = health
+	if (health <= 0 && !is_dead):
+		is_dead = true
+		emit_signal("dead")
 
 func handle_jump():
 	if Input.is_action_just_pressed("up") and is_on_floor():
@@ -50,8 +61,19 @@ func handle_movement(delta: float):
 
 func handle_attack(delta: float):
 	if Input.is_action_just_pressed("attack") && !is_attacking:
+		health -= 50
 		is_attacking = true     
 		emit_signal("attack")
+
+func _ready() -> void:
+	$HealthBar.value = MAX_HEALTH
+
+func _process(delta: float) -> void:
+	if (is_dead):
+		return
+	handle_attack(delta)
+	set_health_bar()
+	water_transition()
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -61,10 +83,11 @@ func _physics_process(delta: float) -> void:
 		else:
 			velocity += get_gravity() * delta
 
-	handle_attack(delta)
+	if (is_dead):
+		move_and_slide()
+		return
 	handle_jump()
 	handle_movement(delta)
-	water_transition()
 	move_and_slide()
 
 

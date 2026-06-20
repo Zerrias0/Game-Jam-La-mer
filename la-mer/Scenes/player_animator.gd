@@ -11,11 +11,11 @@ func _process(_delta):
 	elif controller.get_real_velocity().x < 0 :
 		animated_sprite.flip_h = false
 
+	if controller.is_dead:
+		return
+
 	if (is_attacking == true):
 		return
-	# if controller.death:
-	# 	animated_sprite.play("Dead")
-	# 	return
 
 	if !controller.is_on_floor() :
 		if controller.velocity.y < 0 :
@@ -52,4 +52,10 @@ func _on_character_body_2d_attack() -> void:
 func _on_animated_sprite_2d_animation_finished() -> void:
 	if (animated_sprite.animation == "attack"):
 		is_attacking = false
+	pass # Replace with function body.
+
+
+func _on_character_body_2d_dead() -> void:
+	$GPUParticles2D.emitting = false
+	animated_sprite.play("dead")
 	pass # Replace with function body.

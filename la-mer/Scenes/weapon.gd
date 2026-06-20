@@ -13,4 +13,3 @@ func _process(_delta):
 func _on_character_body_2d_attack() -> void:
 	$Attack/AnimatedSprite2D.show()
 	$Attack/AnimatedSprite2D.play("attack")
-	pass # Replace with function body.
