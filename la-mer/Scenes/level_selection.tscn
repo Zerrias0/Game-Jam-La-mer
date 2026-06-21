@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dav82gnd0k3mp" path="res://Assets/menu/image-removebg-preview (3).png" id="5_aemaa"]
 [ext_resource type="Texture2D" uid="uid://bu422b6k3fl0r" path="res://Assets/menu/[5] Blue/[3] Hover.png" id="5_y467v"]
 [ext_resource type="Script" uid="uid://bpa6vfnnjavjf" path="res://Scripts/Menu/level_1.gd" id="6_aemaa"]
+[ext_resource type="Script" uid="uid://rltpweto3vfd" path="res://Scripts/Menu/level_2.gd" id="6_u1y24"]
 [ext_resource type="Texture2D" uid="uid://sleoifdg4xt7" path="res://Assets/menu/image-removebg-preview (4).png" id="6_y467v"]
 [ext_resource type="Script" uid="uid://0l0fvc2xduhk" path="res://Scripts/Menu/quit.gd" id="10_y467v"]
 
@@ -39,6 +40,7 @@ scale = Vector2(7, 26)
 texture_normal = ExtResource("3_fsxpa")
 texture_pressed = ExtResource("3_0dexr")
 texture_hover = ExtResource("5_y467v")
+script = ExtResource("6_u1y24")
 
 [node name="Level1" type="TextureButton" parent="." unique_id=841931297]
 layout_mode = 0
@@ -111,5 +113,6 @@ texture_pressed = ExtResource("3_0dexr")
 texture_hover = ExtResource("5_y467v")
 script = ExtResource("10_y467v")
 
+[connection signal="pressed" from="Level2" to="Level2" method="_on_pressed"]
 [connection signal="pressed" from="Level1" to="Level1" method="_on_pressed"]
 [connection signal="pressed" from="Quit" to="Quit" method="_on_pressed"]
