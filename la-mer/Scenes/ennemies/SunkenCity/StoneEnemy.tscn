@@ -7,6 +7,10 @@
 [ext_resource type="Texture2D" uid="uid://c7jhhnbkg0pfs" path="res://Assets/entity/SunkenCityEnemy/1/Idle.png" id="4_ipn6j"]
 [ext_resource type="Texture2D" uid="uid://5qv4h48q24ty" path="res://Assets/entity/SunkenCityEnemy/1/Walk.png" id="5_0gi0x"]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_shd8s"]
+radius = 16.0
+height = 36.0
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_shd8s"]
 atlas = ExtResource("1_shd8s")
 region = Rect2(0, 0, 48, 48)
@@ -123,8 +127,11 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_u5mnx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_shd8s")
 }],
-"loop": true,
+"loop": false,
 "name": &"Attack",
 "speed": 5.0
 }, {
@@ -147,7 +154,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ccbre")
 }],
-"loop": true,
+"loop": false,
 "name": &"Death",
 "speed": 5.0
 }, {
@@ -158,7 +165,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_b0a4q")
 }],
-"loop": true,
+"loop": false,
 "name": &"Hurt",
 "speed": 5.0
 }, {
@@ -203,10 +210,6 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_shd8s"]
-radius = 16.0
-height = 36.0
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_go51w"]
 size = Vector2(19, 35)
 
@@ -223,39 +226,39 @@ size = Vector2(30, 37)
 collision_layer = 4
 script = ExtResource("1_go51w")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1116573765]
-sprite_frames = SubResource("SpriteFrames_7187l")
-animation = &"Walk"
-frame_progress = 0.39876783
-
 [node name="EntityCollision" type="CollisionShape2D" parent="." unique_id=391925612]
-position = Vector2(-9, 6)
 shape = SubResource("CapsuleShape2D_shd8s")
 
-[node name="VisionArea" type="Area2D" parent="." unique_id=315324946]
+[node name="FlipPivot" type="Node2D" parent="." unique_id=90970708]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="FlipPivot" unique_id=1116573765]
+position = Vector2(8, -7)
+sprite_frames = SubResource("SpriteFrames_7187l")
+animation = &"Hurt"
+
+[node name="VisionArea" type="Area2D" parent="FlipPivot" unique_id=315324946]
 collision_layer = 0
 collision_mask = 16
 
-[node name="VisionHitbox" type="CollisionShape2D" parent="VisionArea" unique_id=2144918567]
-position = Vector2(3.5, 6.5)
+[node name="VisionHitbox" type="CollisionShape2D" parent="FlipPivot/VisionArea" unique_id=2144918567]
+position = Vector2(16, 0)
 shape = SubResource("RectangleShape2D_go51w")
 
-[node name="HitBoxArea" type="Area2D" parent="." unique_id=1671353353]
+[node name="HitBoxArea" type="Area2D" parent="FlipPivot" unique_id=1671353353]
 collision_layer = 32
 collision_mask = 16
 
-[node name="AttackHitbox" type="CollisionShape2D" parent="HitBoxArea" unique_id=1088391239]
-position = Vector2(-1.5, 6.5)
+[node name="AttackHitbox" type="CollisionShape2D" parent="FlipPivot/HitBoxArea" unique_id=1088391239]
+position = Vector2(5, 0)
 shape = SubResource("RectangleShape2D_naoqv")
 
-[node name="HurtBoxAreas" type="Area2D" parent="." unique_id=542424535]
+[node name="HurtBoxAreas" type="Area2D" parent="FlipPivot" unique_id=542424535]
 collision_layer = 64
 collision_mask = 8
 
-[node name="AttackHurtbox" type="CollisionShape2D" parent="HurtBoxAreas" unique_id=1513837280]
-position = Vector2(-2, 5.5)
+[node name="AttackHurtbox" type="CollisionShape2D" parent="FlipPivot/HurtBoxAreas" unique_id=1513837280]
+position = Vector2(5, 0)
 shape = SubResource("RectangleShape2D_0gi0x")
 
-[node name="IdleHurtbox" type="CollisionShape2D" parent="HurtBoxAreas" unique_id=1771013995]
-position = Vector2(-8, 5.5)
+[node name="IdleHurtbox" type="CollisionShape2D" parent="FlipPivot/HurtBoxAreas" unique_id=1771013995]
 shape = SubResource("RectangleShape2D_u5mnx")

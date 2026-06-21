@@ -1,126 +1,149 @@
 extends CharacterBody2D
 
-enum State { PATROL, CHASE, ATTACK }
+@onready var flip_pivot = $FlipPivot
 
-@export var patrol_speed: float = 50.0
-@export var chase_speed: float = 100.0
-@export var attack_damage: int = 10
-@export var attack_cooldown: float = 1.0
+@onready var anim_sprite = $FlipPivot/AnimatedSprite2D
+@onready var vision_area = $FlipPivot/VisionArea
+@onready var hitbox_area = $FlipPivot/HitBoxArea
+@onready var hurtbox_areas = $FlipPivot/HurtBoxAreas
 
-@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
-@onready var default_hurtbox: CollisionShape2D = $AttackTakeDamage/IdleHurtbox
-@onready var attack_hurtbox: CollisionShape2D = $AttackTakeDamage/AttackHurtbox
+@onready var attack_hitbox = $FlipPivot/HitBoxArea/AttackHitbox
+@onready var attack_hurtbox = $FlipPivot/HurtBoxAreas/AttackHurtbox
+@onready var idle_hurtbox = $FlipPivot/HurtBoxAreas/IdleHurtbox
 
-var state: State = State.PATROL
-var player: Node2D = null
-var patrol_direction: Vector2 = Vector2.RIGHT
-var attack_timer: float = 0.0
+@onready var entity_collision = $EntityCollision
 
-# Direction actuelle (1 = droite, -1 = gauche).
-var facing: int = 1
+@export var max_health: int = 3
+@export var attack_delay: float = 0.3
+@export var invincibility_duration: float = 0.4
 
+var current_health: int
+var player_in_vision: bool = false
+var is_attacking: bool = false
+var is_hurt: bool = false
+var is_dead: bool = false
+var is_invincible: bool = false
 
-func _ready() -> void:
-	$VisionArea.body_entered.connect(_on_vision_area_body_entered)
-	$VisionArea.body_exited.connect(_on_vision_area_body_exited)
-	$AttackPutDamage.body_entered.connect(_on_attack_put_damage_body_entered)
-	$AttackPutDamage.body_exited.connect(_on_attack_put_damage_body_exited)
+var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
+var facing_left: bool = false 
 
-	_set_state(State.PATROL)
+func _ready():
+	current_health = max_health
+	attack_hitbox.set_deferred("disabled", true)
+	attack_hurtbox.set_deferred("disabled", true)
+	idle_hurtbox.set_deferred("disabled", false)
+	anim_sprite.play("Idle")
+	vision_area.body_entered.connect(_on_vision_area_body_entered)
+	vision_area.body_exited.connect(_on_vision_area_body_exited)
+	anim_sprite.animation_finished.connect(_on_animated_sprite_2d_animation_finished)
 
-
-func _physics_process(delta: float) -> void:
-	attack_timer = max(0.0, attack_timer - delta)
-
-	# Gravité appliquée en premier, et jamais écrasée ensuite :
-	# les fonctions d'état ne touchent que velocity.x.
+func _physics_process(delta):
 	if not is_on_floor():
-		velocity += get_gravity() * delta
-
-	match state:
-		State.PATROL:
-			_patrol(delta)
-		State.CHASE:
-			_chase(delta)
-		State.ATTACK:
-			_attack(delta)
-
+		velocity.y += gravity * delta
 	move_and_slide()
-	_update_animation()
 
+func face_target(target_x: float):
+	var direction = target_x - global_position.x
+	if direction > 0 and facing_left:
+		flip_character()
+	elif direction < 0 and not facing_left:
+		flip_character()
 
-func _patrol(_delta: float) -> void:
-	velocity.x = patrol_direction.x * patrol_speed
-	if is_on_floor() and (is_on_wall() or not _is_ground_ahead()):
-		patrol_direction = -patrol_direction
+func flip_character():
+	facing_left = not facing_left
+	flip_pivot.scale.x *= -1
+	vision_area.set_deferred("monitoring", false)
+	await get_tree().process_frame
+	vision_area.set_deferred("monitoring", true)
 
+func take_damage(amount: int, attacker: Node2D = null):
+	if is_dead or is_invincible: 
+		return 
+	if attacker:
+		face_target(attacker.global_position.x)
+	current_health -= amount
+	if current_health <= 0:
+		die()
+	else:
+		hurt()
+		start_invincibility()
 
-func _chase(_delta: float) -> void:
-	if player == null:
-		_set_state(State.PATROL)
+func start_invincibility():
+	is_invincible = true
+	anim_sprite.modulate.a = 0.5 
+	await get_tree().create_timer(invincibility_duration).timeout
+	is_invincible = false
+	anim_sprite.modulate.a = 1.0
+
+func hurt():
+	is_hurt = true
+	is_attacking = false 
+	attack_hitbox.set_deferred("disabled", true)
+	attack_hurtbox.set_deferred("disabled", true)
+	idle_hurtbox.set_deferred("disabled", false)
+	anim_sprite.play("Hurt")
+
+func die():
+	is_dead = true
+	is_attacking = false
+	is_hurt = false
+	is_invincible = false
+	anim_sprite.modulate.a = 1.0
+	attack_hitbox.set_deferred("disabled", true)
+	attack_hurtbox.set_deferred("disabled", true)
+	idle_hurtbox.set_deferred("disabled", true)
+	vision_area.set_deferred("monitoring", false)
+	anim_sprite.play("Death")
+
+func _on_vision_area_body_entered(body):
+	if body.is_in_group("Player") or body.name == "Player":
+		player_in_vision = true
+		if not is_attacking and not is_hurt and not is_dead:
+			prepare_attack()
+
+func _on_vision_area_body_exited(body):
+	if body.is_in_group("Player") or body.name == "Player":
+		player_in_vision = false
+
+func prepare_attack():
+	if is_dead or is_hurt or is_attacking:
 		return
-	var dir_x: float = sign(player.global_position.x - global_position.x)
-	velocity.x = dir_x * chase_speed
-
-
-func _attack(_delta: float) -> void:
-	velocity.x = 0.0
-	if player and attack_timer <= 0.0:
-		if player.has_method("take_damage"):
-			player.take_damage(attack_damage)
-		attack_timer = attack_cooldown
-
-
-func _is_ground_ahead() -> bool:
-	return $FallArea.has_overlapping_bodies()
-
-
-func _set_state(new_state: State) -> void:
-	state = new_state
-
-	var attacking := state == State.ATTACK
-	default_hurtbox.disabled = attacking
-	attack_hurtbox.disabled = not attacking
-
-
-func _set_facing(new_facing: int) -> void:
-	if new_facing == facing:
+	is_attacking = true
+	await get_tree().create_timer(attack_delay).timeout
+	if is_dead or is_hurt:
+		is_attacking = false
 		return
-	facing = new_facing
+	execute_attack()
 
-	sprite.flip_h = facing < 0
-	$AttackPutDamage.scale.x = facing
-	$FallArea.scale.x = facing
+func execute_attack():
+	idle_hurtbox.set_deferred("disabled", true)
+	attack_hurtbox.set_deferred("disabled", false)
+	attack_hitbox.set_deferred("disabled", false)
+	anim_sprite.play("Attack")
 
+func _on_animated_sprite_2d_animation_finished():
+	if anim_sprite.animation == "Death":
+		set_physics_process(false)
+		return
+	if anim_sprite.animation == "Hurt":
+		is_hurt = false
+		check_vision_and_decide()
+		return
+	if anim_sprite.animation == "Attack":
+		attack_hitbox.set_deferred("disabled", true)
+		attack_hurtbox.set_deferred("disabled", true)
+		idle_hurtbox.set_deferred("disabled", false)
+		is_attacking = false
+		if not is_dead and not is_hurt:
+			check_vision_and_decide()
 
-func _update_animation() -> void:
-	if abs(velocity.x) > 1.0:
-		_set_facing(1 if velocity.x > 0 else -1)
-
-	match state:
-		State.PATROL, State.CHASE:
-			sprite.play("walk" if abs(velocity.x) > 1.0 else "idle")
-		State.ATTACK:
-			sprite.play("attack")
-
-
-func _on_vision_area_body_entered(body: Node2D) -> void:
-	if body.is_in_group("player"):
-		player = body
-		_set_state(State.CHASE)
-
-
-func _on_vision_area_body_exited(body: Node2D) -> void:
-	if body == player:
-		player = null
-		_set_state(State.PATROL)
-
-
-func _on_attack_put_damage_body_entered(body: Node2D) -> void:
-	if body.is_in_group("player"):
-		_set_state(State.ATTACK)
-
-
-func _on_attack_put_damage_body_exited(body: Node2D) -> void:
-	if body == player and state == State.ATTACK:
-		_set_state(State.CHASE)
+func check_vision_and_decide():
+	player_in_vision = false
+	for body in vision_area.get_overlapping_bodies():
+		if body.is_in_group("Player") or body.name == "Player":
+			player_in_vision = true
+			break
+	if player_in_vision:
+		prepare_attack()
+	else:
+		anim_sprite.play("Idle")

@@ -203,8 +203,8 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_uf1j2"]
-radius = 11.0
-height = 50.0
+radius = 18.0
+height = 46.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tt636"]
 size = Vector2(95, 18)
@@ -221,7 +221,7 @@ collision_layer = 4
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=119231607]
 sprite_frames = SubResource("SpriteFrames_k8lu0")
 animation = &"Idle"
-frame_progress = 0.21129133
+frame_progress = 0.9916927
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=203297047]
 position = Vector2(-1, 0)

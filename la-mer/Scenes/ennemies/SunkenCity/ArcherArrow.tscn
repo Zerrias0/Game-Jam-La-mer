@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b457jxqhlsxkh"]
+
+[ext_resource type="Texture2D" uid="uid://2l8i0wp5xj4e" path="res://Assets/entity/SunkenCityEnemy/3/Arrow1.png" id="1_ytdrw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ktxbg"]
+size = Vector2(4, 4)
+
+[node name="Area2D" type="Area2D" unique_id=1560638783]
+collision_layer = 32
+collision_mask = 25
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=536200877]
+texture = ExtResource("1_ytdrw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=826203240]
+position = Vector2(8, 0)
+shape = SubResource("RectangleShape2D_ktxbg")

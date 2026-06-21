@@ -1,13 +1,15 @@
 [gd_scene format=3 uid="uid://dmee1igej6ast"]
 
+[ext_resource type="Script" uid="uid://bh5yjkif6yhh7" path="res://Scripts/Enemies/explosiveFishEnemy.gd" id="1_utn0p"]
 [ext_resource type="Texture2D" uid="uid://ccdhclqsj8c1w" path="res://Assets/entity/SunkenCityEnemy/6/Attack.png" id="1_vawxb"]
 [ext_resource type="Texture2D" uid="uid://cb3084it13uts" path="res://Assets/entity/SunkenCityEnemy/6/Death.png" id="2_utn0p"]
 [ext_resource type="Texture2D" uid="uid://dykw3cya3doav" path="res://Assets/entity/SunkenCityEnemy/6/Hurt.png" id="3_nijss"]
 [ext_resource type="Texture2D" uid="uid://llavvo6dm0pa" path="res://Assets/entity/SunkenCityEnemy/6/Idle.png" id="4_181gd"]
 [ext_resource type="Texture2D" uid="uid://pm8utionvlkf" path="res://Assets/entity/SunkenCityEnemy/6/Walk.png" id="5_uckn1"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_vxb3j"]
-radius = 13.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vawxb"]
+radius = 14.0
+height = 38.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e1sm8"]
 atlas = ExtResource("1_vawxb")
@@ -118,9 +120,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2fun4")
 }],
-"loop": true,
+"loop": false,
 "name": &"Attack",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -141,7 +143,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_xt3ef")
 }],
-"loop": true,
+"loop": false,
 "name": &"Death",
 "speed": 5.0
 }, {
@@ -152,7 +154,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ej6lv")
 }],
-"loop": true,
+"loop": false,
 "name": &"Hurt",
 "speed": 5.0
 }, {
@@ -200,15 +202,20 @@ radius = 25.019993
 [sub_resource type="CircleShape2D" id="CircleShape2D_fwd6b"]
 radius = 17.029387
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nijss"]
+size = Vector2(50, 50)
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=629571553]
+collision_layer = 4
+script = ExtResource("1_utn0p")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=61372935]
-shape = SubResource("CircleShape2D_vxb3j")
+position = Vector2(0, 5)
+shape = SubResource("CapsuleShape2D_vawxb")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1711984084]
 sprite_frames = SubResource("SpriteFrames_t1hi1")
-animation = &"Walk"
-frame_progress = 0.85405844
+animation = &"Hurt"
 
 [node name="VisionArea" type="Area2D" parent="." unique_id=351915262]
 collision_layer = 0
@@ -231,3 +238,10 @@ collision_mask = 8
 
 [node name="Hurtbox" type="CollisionShape2D" parent="HurtBoxArea" unique_id=1291217023]
 shape = SubResource("CircleShape2D_fwd6b")
+
+[node name="HitBoxRangeArea" type="Area2D" parent="." unique_id=2027842757]
+collision_layer = 0
+collision_mask = 16
+
+[node name="HitboxRange" type="CollisionShape2D" parent="HitBoxRangeArea" unique_id=298750364]
+shape = SubResource("RectangleShape2D_nijss")

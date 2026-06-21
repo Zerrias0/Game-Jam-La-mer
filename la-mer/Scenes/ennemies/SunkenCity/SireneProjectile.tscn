@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://i6lf0fi0vmcq"]
+
+[ext_resource type="Texture2D" uid="uid://bgeyc685j223g" path="res://Assets/entity/SunkenCityEnemy/4/Projectile.png" id="1_bmfxl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ktxbg"]
+size = Vector2(4, 4)
+
+[node name="Area2D" type="Area2D" unique_id=1560638783]
+collision_layer = 32
+collision_mask = 25
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=536200877]
+texture = ExtResource("1_bmfxl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=826203240]
+shape = SubResource("RectangleShape2D_ktxbg")

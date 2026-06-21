@@ -1,92 +1,46 @@
 extends CharacterBody2D
-class_name Player
-signal enter_water
-signal exit_water
-signal attack
-signal dead
 
-@export var land_speed = 300.0
-@export var land_jump_vel = -600.0
-# WATER
-@export var water_speed = 200.0
-@export var water_jump_vel = -1000.0
-@export var water_gravity = 300.0
-var in_water : bool = false
+const SPEED = 300.0
+const JUMP_VELOCITY = -400.0
+var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 
-const MAX_HEALTH = 100
-var health = MAX_HEALTH
-var is_attacking : bool = false
-var is_dead : bool = false
+@onready var attack_area = $AttackArea
 
-func set_health_bar():
-	$HealthBar.value = health
-	if (health <= 0 && !is_dead):
-		is_dead = true
-		emit_signal("dead")
-
-func handle_jump():
-	if Input.is_action_just_pressed("up") and is_on_floor():
-		if (in_water):
-			velocity.y = water_jump_vel
-		else:
-			velocity.y = land_jump_vel
-
-# Handle movement according to land or water state
-func handle_movement(delta: float):
-	# Get the input direction and handle the movement/deceleration.
-	var direction := Input.get_axis("left", "right")
-	if direction:
-		if in_water:
-			velocity.x = direction * water_speed
-		else:
-			velocity.x = direction * land_speed
-	else:
-		if in_water:
-			velocity.x = move_toward(velocity.x, 0, water_speed)
-		else:
-			velocity.x = move_toward(velocity.x, 0, land_speed)
-
-func set_in_water(value: bool):
-	if in_water == value:
-		return
-	in_water = value
-	if in_water:
-		emit_signal("enter_water")
-	else:
-		emit_signal("exit_water")
-
-func handle_attack(delta: float):
-	if Input.is_action_just_pressed("attack") && !is_attacking:
-		health -= 50
-		is_attacking = true     
-		emit_signal("attack")
-
-func _ready() -> void:
-	$HealthBar.value = MAX_HEALTH
-
-func _process(delta: float) -> void:
-	if (is_dead):
-		return
-	handle_attack(delta)
-	set_health_bar()
-	set_in_water(false)
-
-func _physics_process(delta: float) -> void:
-	# Add the gravity.
+func _physics_process(delta):
+	# Gravité
 	if not is_on_floor():
-		if in_water:
-			velocity.y += water_gravity * delta
-		else:
-			velocity += get_gravity() * delta
+		velocity.y += gravity * delta
 
-	if (is_dead):
-		move_and_slide()
-		return
-	handle_jump()
-	handle_movement(delta)
+	# Saut basique (Touche Espace / Entrée)
+	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+		velocity.y = JUMP_VELOCITY
+
+	# Mouvement gauche/droite
+	var direction = Input.get_axis("ui_left", "ui_right")
+	if direction:
+		velocity.x = direction * SPEED
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+
 	move_and_slide()
 
+	# Lancer l'attaque avec la flèche du Haut
+	if Input.is_action_just_pressed("ui_up"):
+		test_attack()
 
-func _on_attack_finished_attack() -> void:
-	is_attacking = false
-	pass # Replace with function body.
+func test_attack():
+	var areas_in_range = attack_area.get_overlapping_areas()
+	
+	for area in areas_in_range:
+		# .owner permet de récupérer directement la racine de la scène 
+		# où se trouve la zone (donc le CharacterBody2D de l'ennemi)
+		var enemy = area.owner
+		
+		# Sécurité : si la zone n'a pas d'owner direct, on teste l'ancien système de parent
+		if enemy == null:
+			enemy = area.get_parent()
+			
+		# On vérifie et on applique les dégâts sur l'ennemi
+		if enemy != null and enemy.has_method("take_damage"):
+			enemy.take_damage(1, self)
+			print("SUCCESS : Coup donné à l'ennemi : ", enemy.name)

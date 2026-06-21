@@ -1,0 +1,100 @@
+extends CharacterBody2D
+
+@onready var anim_sprite = $AnimatedSprite2D
+@onready var vision_area = $VisionArea
+@onready var hitbox_area = $HitBoxArea
+@onready var hitbox_range = $HitBoxRangeArea/HitboxRange
+
+@export var movement_speed: float = 120.0  
+@export var max_health: int = 1
+@export var explosion_delay: float = 0.5 
+@export var slow_gravity_modifier: float = 0.2
+
+var current_health: int
+var player_target: Node2D = null
+var is_attacking: bool = false
+var is_dead: bool = false
+var is_falling_dead: bool = false
+
+var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
+
+func _ready():
+	current_health = max_health
+	hitbox_range.set_deferred("disabled", true) 
+	anim_sprite.play("Idle") 
+	vision_area.body_entered.connect(_on_vision_area_body_entered)
+	vision_area.body_exited.connect(_on_vision_box_body_exited)
+	hitbox_area.body_entered.connect(_on_hitbox_area_body_entered)
+	anim_sprite.animation_finished.connect(_on_animated_sprite_2d_animation_finished)
+
+func _physics_process(delta):
+	if is_falling_dead:
+		velocity.x = move_toward(velocity.x, 0, movement_speed)
+		if not is_on_floor():
+			velocity.y += (gravity * slow_gravity_modifier) * delta 
+		else:
+			velocity.y = 0 
+		move_and_slide()
+		return
+	if is_dead or is_attacking:
+		velocity = Vector2.ZERO
+		return
+	if player_target != null:
+		var direction = (player_target.global_position - global_position).normalized()
+		velocity = direction * movement_speed
+		if velocity.x > 0:
+			anim_sprite.flip_h = false  
+		elif velocity.x < 0:
+			anim_sprite.flip_h = true
+	else:
+		velocity = Vector2.ZERO
+		if anim_sprite.animation != "Idle":
+			anim_sprite.play("Idle")
+	move_and_slide()
+
+func take_damage(amount: int, attacker: Node2D = null):
+	if is_dead: 
+		return 
+	current_health -= amount
+	if current_health <= 0:
+		die()
+
+func die():
+	is_dead = true
+	player_target = null
+	vision_area.set_deferred("monitoring", false)
+	hitbox_area.set_deferred("monitoring", false)
+	velocity = Vector2.ZERO 
+	anim_sprite.play("Death")
+
+func _on_vision_area_body_entered(body):
+	if body.is_in_group("Player") or body.name == "Player":
+		player_target = body
+
+func _on_vision_box_body_exited(body):
+	if body == player_target:
+		player_target = null 
+
+func _on_hitbox_area_body_entered(body):
+	if (body.is_in_group("Player") or body.name == "Player") and not is_dead and not is_attacking:
+		prepare_explosion()
+
+func prepare_explosion():
+	is_attacking = true
+	velocity = Vector2.ZERO
+	await get_tree().create_timer(explosion_delay).timeout
+	if not is_dead:
+		execute_explosion()
+	else:
+		is_attacking = false
+
+func execute_explosion():
+	hitbox_range.set_deferred("disabled", false)
+	anim_sprite.play("Attack") 
+
+func _on_animated_sprite_2d_animation_finished():
+	if anim_sprite.animation == "Attack":
+		hitbox_range.set_deferred("disabled", true)
+		queue_free()
+	if anim_sprite.animation == "Death":
+		is_falling_dead = true
