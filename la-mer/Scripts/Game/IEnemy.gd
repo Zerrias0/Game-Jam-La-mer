@@ -4,7 +4,7 @@ class_name IEnemy
 signal died(enemy)
 
 
-@export var max_health : int = 100
+@export var max_health : int = 60
 @export var move_speed : float = 50.0
 @export var attack_damage : int = 10
 @export var attack_cooldown : float = 1.0
@@ -29,6 +29,9 @@ var player_in_attack_range = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	health = max_health
+	var fill_style = StyleBoxFlat.new()
+	fill_style.bg_color = Color.RED
+	$HealthBar.add_theme_stylebox_override("fill", fill_style)
 
 	if health_bar:
 		health_bar.max_value = max_health

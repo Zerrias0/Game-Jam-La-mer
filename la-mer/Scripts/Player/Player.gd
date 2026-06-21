@@ -103,10 +103,14 @@ func attack():
 
 func _ready() -> void:
 	$HealthBar.value = MAX_HEALTH
+	var fill_style = StyleBoxFlat.new()
+	fill_style.bg_color = Color.GREEN
+	$HealthBar.add_theme_stylebox_override("fill", fill_style)
 	set_collision_mask_value(2, true)
 	set_collision_mask_value(3, false)
 	attack_hitbox.monitoring = false
 	attack_hitbox.area_entered.connect(_on_attack_hitbox_area_entered)
+	$Graphical/AnimatedSprite2D.play("idle")
 
 func _on_attack_hitbox_area_entered(area):
 	if area.has_meta("enemy"):

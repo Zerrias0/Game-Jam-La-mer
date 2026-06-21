@@ -35,6 +35,7 @@
 [ext_resource type="Texture2D" uid="uid://vhbgrjgooabi" path="res://Assets/background/WaterPack/3 Objects/2 Boxes/7.png" id="30_uhwko"]
 [ext_resource type="Texture2D" uid="uid://dc3c2d7dl6en8" path="res://Assets/background/SunkenCity/3 Objects/2 Pillars/1.png" id="31_obvrb"]
 [ext_resource type="Texture2D" uid="uid://df0qtw5bo8tqi" path="res://Assets/background/SunkenCity/2 Tileset/Tileset.png" id="35_1tvjb"]
+[ext_resource type="PackedScene" uid="uid://cbyur1dennmol" path="res://Scenes/siren.tscn" id="36_6gcnc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vddkh"]
 texture = ExtResource("31_obvrb")
@@ -685,3 +686,23 @@ z_index = 15
 scale = Vector2(2.5, 2.5)
 tile_map_data = PackedByteArray("AABDAAQAAAADABAAAABCAAQAAAACABAAAABBAAQAAAABABAAAABAAAQAAAAAABAAAAATAAQAAAADABAAAAASAAQAAAACABAAAAARAAQAAAACABAAAAAQAAQAAAAAABAAAABYAAkAAAADABAAAABXAAkAAAABABAAAABWAAkAAAACABAAAABVAAkAAAAAABAAAAA=")
 tile_set = SubResource("TileSet_6gcnc")
+
+[node name="Siren" parent="." unique_id=1833099506 instance=ExtResource("36_6gcnc")]
+position = Vector2(-464, 623)
+scale = Vector2(2, 2)
+
+[node name="Siren2" parent="." unique_id=1816313242 instance=ExtResource("36_6gcnc")]
+position = Vector2(168, 624)
+scale = Vector2(2, 2)
+
+[node name="Siren3" parent="." unique_id=867270443 instance=ExtResource("36_6gcnc")]
+position = Vector2(1667, 477)
+scale = Vector2(2, 2)
+
+[node name="Siren4" parent="." unique_id=1577059716 instance=ExtResource("36_6gcnc")]
+position = Vector2(3674, 557)
+scale = Vector2(2, 2)
+
+[node name="Siren5" parent="." unique_id=626161435 instance=ExtResource("36_6gcnc")]
+position = Vector2(2955, 618)
+scale = Vector2(2, 2)

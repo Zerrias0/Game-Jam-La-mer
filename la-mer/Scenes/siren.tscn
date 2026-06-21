@@ -211,6 +211,8 @@ radius = 6.512296
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ottg1"]
 radius = 11.333336
 
+[sub_resource type="Theme" id="Theme_1dtu5"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1dtu5"]
 size = Vector2(24, 33)
 
@@ -255,10 +257,13 @@ shape = SubResource("CapsuleShape2D_ottg1")
 debug_color = Color(0.7616729, 0.44346038, 0.23913956, 0.41960785)
 
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=1842499759]
-offset_left = -39.0
-offset_top = -47.0
-offset_right = 46.0
-offset_bottom = -20.0
+offset_left = -15.0
+offset_top = -33.0
+offset_right = 15.0
+offset_bottom = -24.0
+theme = SubResource("Theme_1dtu5")
+max_value = 60.0
+show_percentage = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1202814321]
 position = Vector2(1, -2)
