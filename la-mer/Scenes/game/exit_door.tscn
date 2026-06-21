@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dhvudlfbe2kfs"]
+
+[ext_resource type="Texture2D" uid="uid://bbwxchd2nxegm" path="res://Assets/background/SunkenCity/3 Objects/1 Ruins/18.png" id="1_gvgpy"]
+[ext_resource type="Script" uid="uid://bmxgk4mdmx8cq" path="res://Scripts/Game/exit_door.gd" id="1_uiwmv"]
+[ext_resource type="Texture2D" uid="uid://b4o1lohdhk4tm" path="res://Assets/exit.png" id="2_643go"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uiwmv"]
+size = Vector2(157, 161)
+
+[node name="ExitDoor" type="Node2D" unique_id=225032206]
+script = ExtResource("1_uiwmv")
+
+[node name="Exit" type="Sprite2D" parent="." unique_id=1514698887]
+z_index = -7
+position = Vector2(-6, -95.99999)
+scale = Vector2(0.33076924, 0.32500002)
+texture = ExtResource("2_643go")
+
+[node name="18" type="Sprite2D" parent="." unique_id=1011213348]
+z_index = -4
+position = Vector2(-1.9997559, 9.000122)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_gvgpy")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=82529224]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=620405568]
+position = Vector2(-1.5, 12.5)
+shape = SubResource("RectangleShape2D_uiwmv")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

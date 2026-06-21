@@ -3,19 +3,17 @@ extends Node2D
 @export var controller : Player
 @export var animated_sprite : AnimatedSprite2D
 
-var is_attacking : bool = false
+var is_attacking = false
 
 func _process(_delta):
 	if controller.get_real_velocity().x > 0:
 		animated_sprite.flip_h = true
 	elif controller.get_real_velocity().x < 0 :
 		animated_sprite.flip_h = false
-
 	if controller.is_dead:
 		return
-
-	if (is_attacking == true):
-		return
+	if (animated_sprite.get_animation() == "attack"):
+		await animated_sprite.animation_finished
 
 	if !controller.is_on_floor() :
 		if controller.velocity.y < 0 :
@@ -41,19 +39,6 @@ func _on_character_body_2d_exit_water() -> void:
 	$AnimatedSprite2D.speed_scale = 2.0
 	$GPUParticles2D.emitting = false
 	pass # Replace with function body.
-
-
-func _on_character_body_2d_attack() -> void:
-	is_attacking = true
-	animated_sprite.play("attack")
-	pass # Replace with function body.
-
-
-func _on_animated_sprite_2d_animation_finished() -> void:
-	if (animated_sprite.animation == "attack"):
-		is_attacking = false
-	pass # Replace with function body.
-
 
 func _on_character_body_2d_dead() -> void:
 	$GPUParticles2D.emitting = false

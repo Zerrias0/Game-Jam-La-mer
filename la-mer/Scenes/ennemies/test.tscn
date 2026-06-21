@@ -1,10 +1,12 @@
-[gd_scene format=3 uid="uid://b8nmwb0tfk2ps"]
+[gd_scene format=3 uid="uid://bbnaqatdm8t3i"]
 
 [ext_resource type="Texture2D" uid="uid://cxx08opp6arwm" path="res://icon.svg" id="1_qdgt1"]
 [ext_resource type="PackedScene" uid="uid://gaqp34ff80d7" path="res://Scenes/ennemies/SunkenCity/StoneEnemy.tscn" id="2_afdxs"]
-[ext_resource type="PackedScene" uid="uid://cqu872qujwj7c" path="res://Scenes/ennemies/player_test.tscn" id="3_afdxs"]
 [ext_resource type="PackedScene" uid="uid://kxco8op0o0wr" path="res://Scenes/ennemies/SunkenCity/SoldierEnemy.tscn" id="4_jxlf4"]
+[ext_resource type="PackedScene" uid="uid://cqu872qujwj7c" path="res://Scenes/ennemies/test/player_test.tscn" id="5_84oco"]
 [ext_resource type="PackedScene" uid="uid://dmee1igej6ast" path="res://Scenes/ennemies/SunkenCity/ExplosiveFish.tscn" id="5_evm23"]
+[ext_resource type="Script" uid="uid://doycg1qwy7dsa" path="res://Scenes/ennemies/test/player_test.gd" id="6_84oco"]
+[ext_resource type="PackedScene" uid="uid://bl5lvmji3r885" path="res://Scenes/ennemies/SunkenCity/ArcherEnemy.tscn" id="7_55sy6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jxlf4"]
 size = Vector2(534, 45)
@@ -24,13 +26,17 @@ scale = Vector2(4.171875, 0.359375)
 texture = ExtResource("1_qdgt1")
 
 [node name="CharacterBody2D" parent="." unique_id=1140759369 instance=ExtResource("2_afdxs")]
-position = Vector2(54, -82)
-
-[node name="Player" parent="." unique_id=1755681142 instance=ExtResource("3_afdxs")]
-position = Vector2(121, -96)
+position = Vector2(450, -59)
 
 [node name="CharacterBody2D2" parent="." unique_id=1037244315 instance=ExtResource("4_jxlf4")]
-position = Vector2(-8, -257)
+position = Vector2(339, -65)
 
 [node name="CharacterBody2D3" parent="." unique_id=629571553 instance=ExtResource("5_evm23")]
-position = Vector2(209, -129)
+position = Vector2(348, -202)
+
+[node name="Player" parent="." unique_id=1755681142 instance=ExtResource("5_84oco")]
+position = Vector2(281, -54)
+script = ExtResource("6_84oco")
+
+[node name="CharacterBody2D4" parent="." unique_id=942290777 instance=ExtResource("7_55sy6")]
+position = Vector2(7, -72)

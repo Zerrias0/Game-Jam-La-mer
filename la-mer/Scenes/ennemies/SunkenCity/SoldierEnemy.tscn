@@ -222,6 +222,12 @@ size = Vector2(52, 40)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vpimq"]
 size = Vector2(18, 6)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yokeo"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jvqt2"]
+bg_color = Color(0.17254902, 0.73333335, 0.1882353, 1)
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1037244315]
 collision_layer = 4
 script = ExtResource("1_yokeo")
@@ -271,3 +277,15 @@ collision_layer = 0
 [node name="FallBox" type="CollisionShape2D" parent="FlipAxis/FallArea" unique_id=1711278850]
 position = Vector2(20, 19)
 shape = SubResource("RectangleShape2D_vpimq")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=626760930]
+offset_left = 14.0
+offset_top = -24.0
+offset_right = 18.0
+offset_bottom = 3.0
+rotation = 1.5707964
+theme_override_colors/font_color = Color(0.9494621, 0.9480966, 0.95422727, 1)
+theme_override_styles/background = SubResource("StyleBoxFlat_yokeo")
+theme_override_styles/fill = SubResource("StyleBoxFlat_jvqt2")
+fill_mode = 2
+show_percentage = false

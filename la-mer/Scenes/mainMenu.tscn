@@ -1,9 +1,15 @@
 [gd_scene format=3 uid="uid://dy7ckdnxjf4u8"]
 
-[ext_resource type="Texture2D" uid="uid://cxx08opp6arwm" path="res://icon.svg" id="1_5pknu"]
+[ext_resource type="Texture2D" uid="uid://bigbxbfrg7tw4" path="res://Assets/background/SunkenCity/1 Background/Background.png" id="1_wofhc"]
 [ext_resource type="Script" uid="uid://drp3rn5fhxjr5" path="res://Scripts/Menu/PlayButton.gd" id="2_b7htb"]
+[ext_resource type="Texture2D" uid="uid://crgojhark8kt5" path="res://Assets/menu/riskOfTide.png" id="2_kqm77"]
+[ext_resource type="Texture2D" uid="uid://cbbmq3dsj2qcm" path="res://Assets/background/SunkenCity/1 Background/5.png" id="4_yij4q"]
+[ext_resource type="Texture2D" uid="uid://c3emr1rlkjibu" path="res://Assets/menu/[5] Blue/[1] Normal.png" id="5_o8ral"]
+[ext_resource type="Texture2D" uid="uid://ccpkncl3cr774" path="res://Assets/menu/[5] Blue/[2] Clicked.png" id="6_urxp8"]
+[ext_resource type="Texture2D" uid="uid://bu422b6k3fl0r" path="res://Assets/menu/[5] Blue/[3] Hover.png" id="7_j8oe5"]
+[ext_resource type="Script" uid="uid://0l0fvc2xduhk" path="res://Scripts/Menu/quit.gd" id="7_snj4n"]
 
-[node name="Control" type="Control" unique_id=1343895531]
+[node name="mainMenu" type="Control" unique_id=1343895531]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,13 +17,46 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Button" type="Button" parent="." unique_id=79878203]
+[node name="Background" type="Sprite2D" parent="." unique_id=878723156]
+position = Vector2(957.9999, 540)
+scale = Vector2(3.346, 3.35)
+texture = ExtResource("1_wofhc")
+
+[node name="RiskOfTide2" type="Sprite2D" parent="." unique_id=11630167]
+position = Vector2(960, 548)
+scale = Vector2(0.624, 0.624)
+texture = ExtResource("2_kqm77")
+
+[node name="5" type="Sprite2D" parent="." unique_id=809983804]
+position = Vector2(960, 540)
+scale = Vector2(3.35, 3.35)
+texture = ExtResource("4_yij4q")
+
+[node name="Quit" type="TextureButton" parent="." unique_id=1730050342]
+texture_filter = 1
 layout_mode = 0
-offset_left = 523.0
-offset_top = 265.0
-offset_right = 659.0
-offset_bottom = 401.0
-icon = ExtResource("1_5pknu")
+offset_left = 1002.0
+offset_top = 845.0
+offset_right = 1050.0
+offset_bottom = 861.0
+scale = Vector2(7, 7)
+texture_normal = ExtResource("5_o8ral")
+texture_pressed = ExtResource("6_urxp8")
+texture_hover = ExtResource("7_j8oe5")
+script = ExtResource("7_snj4n")
+
+[node name="Play" type="TextureButton" parent="." unique_id=1749201427]
+texture_filter = 1
+layout_mode = 0
+offset_left = 543.0
+offset_top = 849.0
+offset_right = 591.0
+offset_bottom = 865.0
+scale = Vector2(7, 7)
+texture_normal = ExtResource("5_o8ral")
+texture_pressed = ExtResource("6_urxp8")
+texture_hover = ExtResource("7_j8oe5")
 script = ExtResource("2_b7htb")
 
-[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
+[connection signal="pressed" from="Quit" to="Quit" method="_on_pressed"]
+[connection signal="pressed" from="Play" to="Play" method="_on_pressed"]

@@ -205,6 +205,12 @@ radius = 17.029387
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nijss"]
 size = Vector2(50, 50)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_utn0p"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nijss"]
+bg_color = Color(0.17254902, 0.73333335, 0.1882353, 1)
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=629571553]
 collision_layer = 4
 script = ExtResource("1_utn0p")
@@ -245,3 +251,15 @@ collision_mask = 16
 
 [node name="HitboxRange" type="CollisionShape2D" parent="HitBoxRangeArea" unique_id=298750364]
 shape = SubResource("RectangleShape2D_nijss")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=84663799]
+offset_left = 14.0
+offset_top = -18.0
+offset_right = 18.0
+offset_bottom = 9.0
+rotation = 1.5707964
+theme_override_colors/font_color = Color(0.9494621, 0.9480966, 0.95422727, 1)
+theme_override_styles/background = SubResource("StyleBoxFlat_utn0p")
+theme_override_styles/fill = SubResource("StyleBoxFlat_nijss")
+fill_mode = 2
+show_percentage = false

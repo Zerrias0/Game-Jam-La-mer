@@ -222,6 +222,12 @@ size = Vector2(40, 37)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u5mnx"]
 size = Vector2(30, 37)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wxuer"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2s72o"]
+bg_color = Color(0.17254902, 0.73333335, 0.1882353, 1)
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1140759369]
 collision_layer = 4
 script = ExtResource("1_go51w")
@@ -262,3 +268,15 @@ shape = SubResource("RectangleShape2D_0gi0x")
 
 [node name="IdleHurtbox" type="CollisionShape2D" parent="FlipPivot/HurtBoxAreas" unique_id=1771013995]
 shape = SubResource("RectangleShape2D_u5mnx")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1604265206]
+offset_left = 14.0
+offset_top = -24.0
+offset_right = 18.0
+offset_bottom = 3.0
+rotation = 1.5707964
+theme_override_colors/font_color = Color(0.9494621, 0.9480966, 0.95422727, 1)
+theme_override_styles/background = SubResource("StyleBoxFlat_wxuer")
+theme_override_styles/fill = SubResource("StyleBoxFlat_2s72o")
+fill_mode = 2
+show_percentage = false

@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://18kq4wxxvqw"]
 
-[ext_resource type="Script" uid="uid://cvehuwjv0phj2" path="res://Scenes/attack.gd" id="1_ht1lw"]
+[ext_resource type="Script" uid="uid://cvehuwjv0phj2" path="res://Scripts/Player/attack.gd" id="1_ht1lw"]
 [ext_resource type="Texture2D" uid="uid://vvjvhdepkjr0" path="res://Assets/player/pixel_art_sword_slash_sprites.png" id="1_ij4ji"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ij4ji"]
-radius = 17.0
-height = 44.0
+radius = 22.0
+height = 82.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ht1lw"]
 atlas = ExtResource("1_ij4ji")
@@ -87,8 +87,8 @@ rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_ij4ji")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=723675113]
-position = Vector2(-22, 5)
-scale = Vector2(0.75, 1)
+position = Vector2(-30.499998, 5)
+scale = Vector2(1.015625, 1)
 sprite_frames = SubResource("SpriteFrames_ypime")
 animation = &"attack"
 frame = 8

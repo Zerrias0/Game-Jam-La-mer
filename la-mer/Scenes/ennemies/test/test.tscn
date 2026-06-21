@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://b8nmwb0tfk2ps"]
+
+[ext_resource type="Texture2D" uid="uid://cxx08opp6arwm" path="res://icon.svg" id="1_qdgt1"]
+[ext_resource type="PackedScene" uid="uid://gaqp34ff80d7" path="res://Scenes/ennemies/SunkenCity/StoneEnemy.tscn" id="2_afdxs"]
+[ext_resource type="PackedScene" uid="uid://cqu872qujwj7c" path="res://Scenes/ennemies/player_test.tscn" id="3_afdxs"]
+[ext_resource type="PackedScene" uid="uid://kxco8op0o0wr" path="res://Scenes/ennemies/SunkenCity/SoldierEnemy.tscn" id="4_jxlf4"]
+[ext_resource type="PackedScene" uid="uid://dmee1igej6ast" path="res://Scenes/ennemies/SunkenCity/ExplosiveFish.tscn" id="5_evm23"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jxlf4"]
+size = Vector2(534, 45)
+
+[node name="test" type="Node2D" unique_id=2111518910]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=148385643]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1984282450]
+position = Vector2(257, 12.5)
+shape = SubResource("RectangleShape2D_jxlf4")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=2079551791]
+position = Vector2(257, 13)
+scale = Vector2(4.171875, 0.359375)
+texture = ExtResource("1_qdgt1")
+
+[node name="CharacterBody2D" parent="." unique_id=1140759369 instance=ExtResource("2_afdxs")]
+position = Vector2(54, -82)
+
+[node name="CharacterBody2D2" parent="." unique_id=1037244315 instance=ExtResource("4_jxlf4")]
+position = Vector2(-8, -257)
+
+[node name="CharacterBody2D3" parent="." unique_id=629571553 instance=ExtResource("5_evm23")]
+position = Vector2(209, -129)
+
+[node name="Player" parent="." unique_id=1755681142 instance=ExtResource("3_afdxs")]
+position = Vector2(282, -47)

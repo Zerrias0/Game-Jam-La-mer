@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cqu872qujwj7c"]
+
+[ext_resource type="Script" uid="uid://cjblfjlowg1of" path="res://Scripts/Player/Player.gd" id="1_3cd3v"]
+[ext_resource type="Texture2D" uid="uid://cxx08opp6arwm" path="res://icon.svg" id="2_g1g32"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m5k13"]
+size = Vector2(64, 62)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g1g32"]
+size = Vector2(117, 54)
+
+[node name="Player" type="CharacterBody2D" unique_id=1755681142]
+collision_layer = 18
+collision_mask = 33
+script = ExtResource("1_3cd3v")
+metadata/_custom_type_script = "uid://cjblfjlowg1of"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=66954008 groups=["Player"]]
+shape = SubResource("RectangleShape2D_m5k13")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1601464438]
+position = Vector2(3.8146973e-06, 0)
+scale = Vector2(0.4921875, 0.484375)
+texture = ExtResource("2_g1g32")
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=902578289]
+collision_layer = 8
+collision_mask = 64
+
+[node name="Hitbox" type="CollisionShape2D" parent="AttackArea" unique_id=858955735]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_g1g32")

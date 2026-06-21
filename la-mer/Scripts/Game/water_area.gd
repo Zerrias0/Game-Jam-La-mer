@@ -17,9 +17,13 @@ func _process(delta: float) -> void:
 func _on_water_zone_body_entered(body):
 	if body is Player:
 		body.set_in_water(true)
+	if body is IEnemy:
+		body.set_in_water(true)
 
 func _on_water_zone_body_exited(body):
 	if body is Player:
+		body.set_in_water(false)
+	if body is IEnemy:
 		body.set_in_water(false)
 
 func start_cycle():

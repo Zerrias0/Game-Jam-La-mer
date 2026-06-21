@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://cqu872qujwj7c"]
+[gd_scene format=3 uid="uid://bt708basjye3u"]
 
-[ext_resource type="Script" uid="uid://cjblfjlowg1of" path="res://Scripts/Player/Player.gd" id="1_3cd3v"]
+[ext_resource type="Script" uid="uid://doycg1qwy7dsa" path="res://Scenes/ennemies/test/player_test.gd" id="1_g1g32"]
 [ext_resource type="Texture2D" uid="uid://cxx08opp6arwm" path="res://icon.svg" id="2_g1g32"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m5k13"]
@@ -12,7 +12,7 @@ size = Vector2(117, 54)
 [node name="Player" type="CharacterBody2D" unique_id=1755681142]
 collision_layer = 18
 collision_mask = 33
-script = ExtResource("1_3cd3v")
+script = ExtResource("1_g1g32")
 metadata/_custom_type_script = "uid://cjblfjlowg1of"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=66954008 groups=["Player"]]

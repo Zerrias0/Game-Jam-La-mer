@@ -12,6 +12,7 @@ extends CharacterBody2D
 @onready var idle_hurtbox = $FlipPivot/HurtBoxAreas/IdleHurtbox
 
 @onready var entity_collision = $EntityCollision
+@onready var health_bar = $HealthBar
 
 @export var max_health: int = 3
 @export var attack_delay: float = 0.3
@@ -23,12 +24,16 @@ var is_attacking: bool = false
 var is_hurt: bool = false
 var is_dead: bool = false
 var is_invincible: bool = false
+var in_water: bool = false
 
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 var facing_left: bool = false 
 
 func _ready():
 	current_health = max_health
+	if health_bar:
+		health_bar.max_value = max_health
+		health_bar.value = current_health
 	attack_hitbox.set_deferred("disabled", true)
 	attack_hurtbox.set_deferred("disabled", true)
 	idle_hurtbox.set_deferred("disabled", false)
@@ -55,6 +60,24 @@ func flip_character():
 	vision_area.set_deferred("monitoring", false)
 	await get_tree().process_frame
 	vision_area.set_deferred("monitoring", true)
+	
+func set_in_water(value: bool):
+	if in_water == value:
+		return
+	in_water = value
+	if in_water:
+		set_physics_process(false)
+		vision_area.set_deferred("monitoring", false)
+		idle_hurtbox.set_deferred("disabled", true)
+		attack_hitbox.set_deferred("disabled", true)
+		attack_hurtbox.set_deferred("disabled", true)
+		velocity = Vector2.ZERO
+		anim_sprite.play("Idle")
+	else:
+		set_physics_process(true)
+		vision_area.set_deferred("monitoring", true)
+		idle_hurtbox.set_deferred("disabled", false)
+		check_vision_and_decide()
 
 func take_damage(amount: int, attacker: Node2D = null):
 	if is_dead or is_invincible: 
@@ -62,6 +85,8 @@ func take_damage(amount: int, attacker: Node2D = null):
 	if attacker:
 		face_target(attacker.global_position.x)
 	current_health -= amount
+	if health_bar:
+		health_bar.value = current_health
 	if current_health <= 0:
 		die()
 	else:
@@ -89,6 +114,8 @@ func die():
 	is_hurt = false
 	is_invincible = false
 	anim_sprite.modulate.a = 1.0
+	if health_bar:
+		health_bar.visible = false
 	attack_hitbox.set_deferred("disabled", true)
 	attack_hurtbox.set_deferred("disabled", true)
 	idle_hurtbox.set_deferred("disabled", true)
