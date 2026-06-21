@@ -133,7 +133,7 @@ func _physics_process(delta: float) -> void:
 			velocity += get_gravity() * delta
 
 	if (is_dead):
-		return
+		get_tree().change_scene_to_file("res://Scenes/level_selection.tscn")
 	if Input.is_action_just_pressed("interact") && in_door:
 		get_tree().change_scene_to_file("res://Scenes/level_selection.tscn")
 	handle_jump()
