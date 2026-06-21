@@ -4,7 +4,6 @@ signal enter_water
 signal exit_water
 signal enter_door
 signal exit_door
-signal attack
 signal dead
 
 @export var land_speed = 300.0
@@ -13,6 +12,11 @@ signal dead
 @export var water_speed = 200.0
 @export var water_jump_vel = -1000.0
 @export var water_gravity = 300.0
+
+@export var animator : AnimatedSprite2D
+@export var attack_damage : int = 20
+@export var attack_hitbox : Area2D
+
 var in_water : bool = false
 var in_door : bool = false
 
@@ -71,17 +75,44 @@ func set_in_door(value: bool):
 	else:
 		emit_signal("exit_door")
 
+func take_damage(amount : int):
+	health -= amount
+	if health <= 0:
+		die()
+
+func die():
+	is_dead = true
+	emit_signal("dead")
+	await $Graphical/AnimatedSprite2D.animation_finished
+	set_physics_process(false)
 
 func handle_attack(delta: float):
 	if Input.is_action_just_pressed("attack") && !is_attacking:
-		health -= 50
-		is_attacking = true     
-		emit_signal("attack")
+		attack()
+
+func attack():
+	is_attacking = true
+	$Graphical/AnimatedSprite2D.play("attack")
+	$weapon/Attack/AnimatedSprite2D.show()
+	$weapon/Attack/AnimatedSprite2D.play("attack")
+	attack_hitbox.monitoring = true
+	await $Graphical/AnimatedSprite2D .animation_finished
+	attack_hitbox.monitoring = false
+	is_attacking = false
+
 
 func _ready() -> void:
 	$HealthBar.value = MAX_HEALTH
 	set_collision_mask_value(2, true)
 	set_collision_mask_value(3, false)
+	attack_hitbox.monitoring = false
+	attack_hitbox.area_entered.connect(_on_attack_hitbox_area_entered)
+
+func _on_attack_hitbox_area_entered(area):
+	if area.has_meta("enemy"):
+		print("Area is enemy")
+		var enemy = area.get_meta("enemy")
+		enemy.take_damage(attack_damage)
 
 func _process(delta: float) -> void:
 	if (is_dead):
@@ -98,7 +129,6 @@ func _physics_process(delta: float) -> void:
 			velocity += get_gravity() * delta
 
 	if (is_dead):
-		move_and_slide()
 		return
 	if Input.is_action_just_pressed("interact") && in_door:
 		get_tree().change_scene_to_file("res://Scenes/level_selection.tscn")
