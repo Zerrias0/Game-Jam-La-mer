@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://ba7ie4ljrrsbk"]
+
+[ext_resource type="Texture2D" uid="uid://bigbxbfrg7tw4" path="res://Assets/background/SunkenCity/1 Background/Background.png" id="1_ntl0a"]
+[ext_resource type="Texture2D" uid="uid://on20sq6yf2gj" path="res://Assets/menu/[5] Blue/city.png" id="2_kjbgg"]
+[ext_resource type="Texture2D" uid="uid://ccpkncl3cr774" path="res://Assets/menu/[5] Blue/[2] Clicked.png" id="3_0dexr"]
+[ext_resource type="Texture2D" uid="uid://c3emr1rlkjibu" path="res://Assets/menu/[5] Blue/[1] Normal.png" id="3_fsxpa"]
+[ext_resource type="Texture2D" uid="uid://bd7sfn48iiydq" path="res://Assets/menu/image-removebg-preview (2).png" id="4_fsxpa"]
+[ext_resource type="Texture2D" uid="uid://dav82gnd0k3mp" path="res://Assets/menu/image-removebg-preview (3).png" id="5_aemaa"]
+[ext_resource type="Texture2D" uid="uid://bu422b6k3fl0r" path="res://Assets/menu/[5] Blue/[3] Hover.png" id="5_y467v"]
+[ext_resource type="Script" uid="uid://bpa6vfnnjavjf" path="res://Scripts/Menu/level_1.gd" id="6_aemaa"]
+[ext_resource type="Texture2D" uid="uid://sleoifdg4xt7" path="res://Assets/menu/image-removebg-preview (4).png" id="6_y467v"]
+[ext_resource type="Script" uid="uid://0l0fvc2xduhk" path="res://Scripts/Menu/quit.gd" id="10_y467v"]
+
+[node name="levelSelection" type="Control" unique_id=1572518577]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1863735044]
+position = Vector2(956.99994, 309)
+scale = Vector2(3.4, 3.4)
+texture = ExtResource("1_ntl0a")
+
+[node name="City" type="Sprite2D" parent="." unique_id=1989335119]
+position = Vector2(960, 613)
+scale = Vector2(1.52, 1.52)
+texture = ExtResource("2_kjbgg")
+
+[node name="Level2" type="TextureButton" parent="." unique_id=14232281]
+layout_mode = 0
+offset_left = 824.0
+offset_top = 288.0
+offset_right = 872.0
+offset_bottom = 304.0
+scale = Vector2(7, 26)
+texture_normal = ExtResource("3_fsxpa")
+texture_pressed = ExtResource("3_0dexr")
+texture_hover = ExtResource("5_y467v")
+
+[node name="Level1" type="TextureButton" parent="." unique_id=841931297]
+layout_mode = 0
+offset_left = 337.0
+offset_top = 288.0
+offset_right = 385.0
+offset_bottom = 304.0
+scale = Vector2(7, 26)
+texture_normal = ExtResource("3_fsxpa")
+texture_pressed = ExtResource("3_0dexr")
+texture_hover = ExtResource("5_y467v")
+script = ExtResource("6_aemaa")
+
+[node name="Level 3" type="TextureButton" parent="." unique_id=1886103788]
+layout_mode = 0
+offset_left = 1283.0001
+offset_top = 288.0
+offset_right = 1331.0001
+offset_bottom = 304.0
+scale = Vector2(7, 26)
+texture_normal = ExtResource("3_fsxpa")
+texture_pressed = ExtResource("3_0dexr")
+texture_hover = ExtResource("5_y467v")
+
+[node name="ImageRemovebgPreview(2)" type="Sprite2D" parent="." unique_id=1644339959]
+position = Vector2(509, 478.00003)
+scale = Vector2(0.6831325, 0.81320757)
+texture = ExtResource("4_fsxpa")
+
+[node name="ImageRemovebgPreview(3)" type="Sprite2D" parent="." unique_id=1920975943]
+position = Vector2(1454, 488)
+scale = Vector2(0.88150287, 0.85121953)
+texture = ExtResource("5_aemaa")
+
+[node name="ImageRemovebgPreview(4)" type="Sprite2D" parent="." unique_id=1282937967]
+position = Vector2(985.00006, 468)
+scale = Vector2(0.86734694, 0.8405018)
+texture = ExtResource("6_y467v")
+
+[node name="[1]Normal4" type="Sprite2D" parent="." unique_id=352168471]
+position = Vector2(1104, -508.00006)
+scale = Vector2(84.34376, 69.75001)
+texture = ExtResource("3_fsxpa")
+
+[node name="[1]Normal" type="Sprite2D" parent="." unique_id=98088959]
+position = Vector2(-306.99997, 846.99994)
+scale = Vector2(14.9375, 154.50002)
+texture = ExtResource("3_fsxpa")
+
+[node name="[1]Normal2" type="Sprite2D" parent="." unique_id=529078369]
+position = Vector2(2301.25, 843.99994)
+scale = Vector2(17.947914, 154.50002)
+texture = ExtResource("3_fsxpa")
+
+[node name="[1]Normal3" type="Sprite2D" parent="." unique_id=2044164059]
+position = Vector2(1179, 1602.0001)
+scale = Vector2(84.34376, 69.75001)
+texture = ExtResource("3_fsxpa")
+
+[node name="Quit" type="TextureButton" parent="." unique_id=35726603]
+texture_filter = 1
+layout_mode = 0
+offset_left = 830.0
+offset_top = 850.0
+offset_right = 878.0
+offset_bottom = 866.0
+scale = Vector2(7, 7)
+texture_normal = ExtResource("3_fsxpa")
+texture_pressed = ExtResource("3_0dexr")
+texture_hover = ExtResource("5_y467v")
+script = ExtResource("10_y467v")
+
+[connection signal="pressed" from="Level1" to="Level1" method="_on_pressed"]
+[connection signal="pressed" from="Quit" to="Quit" method="_on_pressed"]

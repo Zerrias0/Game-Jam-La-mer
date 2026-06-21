@@ -54,8 +54,12 @@ func set_in_water(value: bool):
 		return
 	in_water = value
 	if in_water:
+		set_collision_mask_value(2, false)
+		set_collision_mask_value(3, true)
 		emit_signal("enter_water")
 	else:
+		set_collision_mask_value(2, true)
+		set_collision_mask_value(3, false)
 		emit_signal("exit_water")
 
 func set_in_door(value: bool):
@@ -76,6 +80,8 @@ func handle_attack(delta: float):
 
 func _ready() -> void:
 	$HealthBar.value = MAX_HEALTH
+	set_collision_mask_value(2, true)
+	set_collision_mask_value(3, false)
 
 func _process(delta: float) -> void:
 	if (is_dead):
@@ -95,7 +101,7 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 	if Input.is_action_just_pressed("interact") && in_door:
-		print("chnage lvel")
+		get_tree().change_scene_to_file("res://Scenes/level_selection.tscn")
 	handle_jump()
 	handle_movement(delta)
 	move_and_slide()
