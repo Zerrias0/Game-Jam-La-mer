@@ -2,6 +2,8 @@ extends CharacterBody2D
 class_name Player
 signal enter_water
 signal exit_water
+signal enter_door
+signal exit_door
 signal attack
 signal dead
 
@@ -12,6 +14,7 @@ signal dead
 @export var water_jump_vel = -1000.0
 @export var water_gravity = 300.0
 var in_water : bool = false
+var in_door : bool = false
 
 const MAX_HEALTH = 100
 var health = MAX_HEALTH
@@ -55,6 +58,16 @@ func set_in_water(value: bool):
 	else:
 		emit_signal("exit_water")
 
+func set_in_door(value: bool):
+	if in_door == value:
+		return
+	in_door = value
+	if in_door:
+		emit_signal("enter_door")
+	else:
+		emit_signal("exit_door")
+
+
 func handle_attack(delta: float):
 	if Input.is_action_just_pressed("attack") && !is_attacking:
 		health -= 50
@@ -69,7 +82,6 @@ func _process(delta: float) -> void:
 		return
 	handle_attack(delta)
 	set_health_bar()
-	set_in_water(false)
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -82,6 +94,8 @@ func _physics_process(delta: float) -> void:
 	if (is_dead):
 		move_and_slide()
 		return
+	if Input.is_action_just_pressed("interact") && in_door:
+		print("chnage lvel")
 	handle_jump()
 	handle_movement(delta)
 	move_and_slide()
